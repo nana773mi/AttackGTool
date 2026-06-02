@@ -5,7 +5,7 @@ import os
 from urllib import error, request
 
 # 你提供的 key 已写入默认值；生产环境建议用环境变量 DEEPSEEK_API_KEY 覆盖。
-DEFAULT_DEEPSEEK_API_KEY = "sk-90b057e820c64062b11f4601db78d04b"
+DEFAULT_DEEPSEEK_API_KEY = ""
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", DEFAULT_DEEPSEEK_API_KEY)
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
