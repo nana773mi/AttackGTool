@@ -1,0 +1,15 @@
+graph LR
+    wifi[WiFi Channel]
+    ivi[IVI ECU]
+    infoCAN[(Info CAN Bus)]
+    GTW[Gateway ECU]
+    bdCAN[(Body CAN Bus)]
+    bcm[BCM ECU]
+    newECU[New ECU]
+
+    wifi --- ivi
+    ivi --- infoCAN
+    infoCAN --- GTW
+    GTW --- bdCAN
+    bdCAN --- bcm
+    GTW --- newECU

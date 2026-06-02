@@ -1,0 +1,20 @@
+graph TD
+    subgraph Vehicle["Connected Vehicle"]
+        IVI[IVI]
+        TBOX[T-Box / V2X OBU]
+        GW[Gateway]
+        CAN[(CAN Bus)]
+        ETH[(Automotive Ethernet)]
+        ECU[Vehicle ECU]
+    end
+
+    ECU --- CAN
+    CAN --- GW
+    GW --- ETH
+    IVI --- ETH
+    TBOX --- ETH
+
+    TBOX --> RSU[Road Side Unit]
+    RSU --> CLOUD[(Traffic Cloud Platform)]
+    PHONE[Mobile App] --> CLOUD
+    PHONE --> IVI

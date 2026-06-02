@@ -1,0 +1,21 @@
+graph LR
+    CAM_F[Front Camera] --> ADAS_DC[ADAS Domain Controller]
+    RADAR_F[Front Radar] --> ADAS_DC
+    LIDAR[Lidar] --> ADAS_DC
+
+    ADAS_DC --> ETH[(Automotive Ethernet)]
+    IVI[IVI Head Unit] --> ETH
+    TBOX[T-Box] --> ETH
+
+    ETH --> ZONE_A[Zone Controller A]
+    ETH --> ZONE_B[Zone Controller B]
+
+    ZONE_A --> CAN_A[(CAN Bus A)]
+    ZONE_B --> CAN_B[(CAN Bus B)]
+
+    CAN_A --> ECU_A1[Chassis ECU]
+    CAN_A --> ECU_A2[Brake ECU]
+    CAN_B --> ECU_B1[Body ECU]
+    CAN_B --> ECU_B2[HVAC ECU]
+
+    TBOX --> CLOUD[(OEM Cloud)]

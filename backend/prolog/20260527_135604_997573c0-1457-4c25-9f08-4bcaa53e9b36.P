@@ -1,0 +1,11 @@
+% source_version_id: 37895280-5444-4b81-a9f7-a3c879a7325e
+attackGoal(attackerBroadcastOnBus(infoCAN)).
+attackerCanAccess(obd, 'physical', 'Fea01').
+ecuOnBus(obd, diagCAN).
+busTypeBroadcast(diagCAN).
+vulExists(obd, 'unauthorizedBroadcast', 'Fea08', 'Imp15').
+vulExists(gtw, 'badforwading', 'Fea08', 'Imp15').
+ecuOnBus(gtw, diagCAN).
+ecuOnBus(gtw, infoCAN).
+busTypeBroadcast(infoCAN).
+differentBus(infoCAN, diagCAN).

@@ -1,0 +1,32 @@
+strict digraph "G" {
+rankdir=BT;
+bgcolor="#f8fbff";
+splines=spline;
+overlap=false;
+nodesep=0.45;
+ranksep=0.75;
+1 [label="\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053", shape=doubleoctagon, fea=0.01, imp=5.062, risk=0.053, style="filled,bold", fontname="Microsoft YaHei", fontsize=11, color="#dc2626", penwidth=1.4, fillcolor="#fee2e2"];
+2 [label="2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0", shape=ellipse, fea=0.4, imp=1.5, style=filled, fontname="Microsoft YaHei", fontsize=11, color="#f97316", penwidth=1.4, fillcolor="#ffedd5"];
+3 [label="3:vulExists(gtw,badforwading,'Fea08','Imp15'):1", shape=box, fea=0.8, imp=1.5, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#d97706", penwidth=1.4, fillcolor="#fef3c7"];
+4 [label="4:busTypeBroadcast(diagCAN):1", shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#64748b", penwidth=1.4, fillcolor="#e2e8f0"];
+5 [label="5:ecuOnBus(gtw,diagCAN):1", shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#64748b", penwidth=1.4, fillcolor="#e2e8f0"];
+6 [label="6:ecuOnBus(gtw,infoCAN):1", shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#64748b", penwidth=1.4, fillcolor="#e2e8f0"];
+7 [label="7:differentBus(infoCAN,diagCAN):1", shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#64748b", penwidth=1.4, fillcolor="#e2e8f0"];
+8 [label="\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073", shape=diamond, fea=0.032, imp=2.25, risk=0.073, style=filled, fontname="Microsoft YaHei", fontsize=11, color="#0284c7", penwidth=1.4, fillcolor="#e0f2fe"];
+9 [label="9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0", shape=ellipse, fea=0.4, imp=1.5, style=filled, fontname="Microsoft YaHei", fontsize=11, color="#f97316", penwidth=1.4, fillcolor="#ffedd5"];
+10 [label="10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1", shape=box, fea=0.8, imp=1.5, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#d97706", penwidth=1.4, fillcolor="#fef3c7"];
+11 [label="11:ecuOnBus(obd,diagCAN):1", shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, color="#64748b", penwidth=1.4, fillcolor="#e2e8f0"];
+12 [label="12:attackerCanAccess(obd,physical,'Fea01'):1", shape=box, fea=0.1, style="rounded,filled,bold", fontname="Microsoft YaHei", fontsize=11, color="#16a34a", penwidth=1.4, fillcolor="#dcfce7"];
+2 -> 1 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+3 -> 2 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+4 -> 2 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+4 -> 9 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+5 -> 2 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+6 -> 2 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+7 -> 2 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+8 -> 2 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+9 -> 8 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+10 -> 9 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+11 -> 9 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+12 -> 9 [color="#64748b", penwidth=1.4, arrowsize=0.8];
+}
