@@ -1,0 +1,19 @@
+graph TD
+    subgraph Vehicle["Vehicle Domain"]
+        ECU_PWR[Powertrain ECU]
+        ECU_BODY[Body ECU]
+        IVI[IVI Head Unit]
+        TBOX[T-Box]
+        GATEWAY[Central Gateway]
+        CAN[(CAN Bus)]
+        ETH[(Automotive Ethernet)]
+    end
+
+    ECU_PWR --- CAN
+    ECU_BODY --- CAN
+    CAN --- GATEWAY
+    IVI --- ETH
+    TBOX --- ETH
+    ETH --- GATEWAY
+    CLOUD[(OEM Cloud)]
+    TBOX --> CLOUD

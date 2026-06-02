@@ -1,0 +1,11 @@
+% source_version_id: 053ac0dc-bfff-4142-aabc-153d517d45f2
+ecuOnBus(gtw, bdcan).
+ecuOnBus(gtw, infocan).
+ecuOnBus(bcm, bdcan).
+ecuOnBus(ivi, infocan).
+differentBus(bdcan, infocan).
+differentBus(infocan, bdcan).
+busTypeBroadcast(bdcan).
+busTypeBroadcast(infocan).
+attackerCanAccess(ivi, wifi, 'Fea09').
+attackGoal(attackerBroadcastOnBusFrom(ivi, infocan)).

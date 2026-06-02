@@ -1,0 +1,12 @@
+% source_version_id: 15dce305-b805-423c-8222-a26b97e5411e
+ecuOnBus(gtw, bdcan).
+ecuOnBus(gtw, infocan).
+ecuOnBus(bcm, bdcan).
+ecuOnBus(ivi, infocan).
+differentBus(bdcan, infocan).
+differentBus(infocan, bdcan).
+busTypeBroadcast(bdcan).
+busTypeBroadcast(infocan).
+attackerCanAccess(ivi, wifi, 'Fea01').
+attackGoal(attackerBroadcastOnBusFrom(ivi, infocan)).
+vulExists(bcm, 'unsecureBootOrUpdate', 'Fea09', 'Imp13').

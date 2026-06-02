@@ -1,0 +1,16 @@
+% source_version_id: 37895280-5444-4b81-a9f7-a3c879a7325e
+attackerCanAccess(ivi, wifi, 'Fea09').
+attackGoal(attackerBroadcastOnBusFrom(ivi, infoCAN)).
+vulExists(ivi, 'lowPrivCodeExec', 'Fea06', 'Imp15').
+vulExists(ivi, 'unauthorizedBroadcast', 'Fea07', 'Imp15').
+vulExists(infoCAN, 'lackMessageAuth', 'Fea09', 'Imp15').
+vulExists(gtw, 'badForwarding', 'Fea08', 'Imp15').
+differentBus(bdCAN, infoCAN).
+differentBus(infoCAN, bdCAN).
+ecuOnBus(ivi, infoCAN).
+ecuOnBus(gtw, infoCAN).
+busTypeBroadcast(infoCAN).
+busTypeBroadcast(bdCAN).
+ecuOnBus(bcm, bdCAN).
+ecuOnBus(gtw, bdCAN).
+vulExists(bcm, 'lackMessageAuth', 'Fea09', 'Imp15').
