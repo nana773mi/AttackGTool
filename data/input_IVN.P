@@ -1,16 +1,13 @@
-% source_version_id: cdc47b9f-525a-4f29-8b3c-a8e399c00422
-attackerCanAccess(ivi, wifi, 'Fea09').
-attackGoal(attackerBroadcastOnBusFrom(ivi, infoCAN)).
-vulExists(ivi, 'lowPrivCodeExec', 'Fea06', 'Imp15').
-vulExists(ivi, 'unauthorizedBroadcast', 'Fea07', 'Imp15').
-vulExists(infoCAN, 'lackMessageAuth', 'Fea09', 'Imp15').
-vulExists(gtw, 'badForwarding', 'Fea08', 'Imp15').
-differentBus(bdCAN, infoCAN).
-differentBus(infoCAN, bdCAN).
-ecuOnBus(ivi, infoCAN).
-ecuOnBus(gtw, infoCAN).
-busTypeBroadcast(infoCAN).
-busTypeBroadcast(bdCAN).
-ecuOnBus(bcm, bdCAN).
-ecuOnBus(gtw, bdCAN).
-vulExists(bcm, 'lackMessageAuth', 'Fea09', 'Imp15').
+% source_version_id: 20260607_231710_3ec3a641
+ecuOnBus(gtw, bdcan).
+ecuOnBus(gtw, infocan).
+ecuOnBus(bcm, bdcan).
+ecuOnBus(ivi, infocan).
+differentBus(bdcan, infocan).
+differentBus(infocan, bdcan).
+busTypeBroadcast(bdcan).
+busTypeBroadcast(infocan).
+attackerCanAccess(ivi, wifi, 'Fea08').
+attackGoal(attackerBroadcastOnBusFrom(ivi, infocan)).
+vulExists(ivi, 'lowPrivCodeExec', 'Fea08', 'Imp05').
+vulExists(ivi, 'unauthorizedBroadcast', 'Fea01', 'Imp01').

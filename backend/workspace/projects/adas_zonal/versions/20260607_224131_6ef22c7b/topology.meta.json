@@ -1,0 +1,12 @@
+{
+  "version_id": "20260607_224131_6ef22c7b",
+  "file_name": "topology.mmd",
+  "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/topology.mmd",
+  "created_at": "2026-06-07T22:41:31.795211+08:00",
+  "template_id": "adas_zonal",
+  "template_name": "ADAS + 分区架构",
+  "mode": "direct",
+  "prompt": "",
+  "mermaid": "graph LR\n    CAM_F[Front Camera] --> ADAS_DC[ADAS Domain Controller]\n    RADAR_F[Front Radar] --> ADAS_DC\n    LIDAR[Lidar] --> ADAS_DC\n\n    ADAS_DC --> ETH[(Automotive Ethernet)]\n    IVI[IVI Head Unit] --> ETH\n    TBOX[T-Box] --> ETH\n\n    ETH --> ZONE_A[Zone Controller A]\n    ETH --> ZONE_B[Zone Controller B]\n\n    ZONE_A --> CAN_A[(CAN Bus A)]\n    ZONE_B --> CAN_B[(CAN Bus B)]\n\n    CAN_A --> ECU_A1[Chassis ECU]\n    CAN_A --> ECU_A2[Brake ECU]\n    CAN_B --> ECU_B1[Body ECU]\n    CAN_B --> ECU_B2[HVAC ECU]\n\n    TBOX --> CLOUD[(OEM Cloud)]",
+  "project_id": "adas_zonal"
+}

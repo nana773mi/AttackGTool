@@ -27,8 +27,8 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
     entity: "",
     component: "",
     vulnerabilityId: "",
-    feasibility: "09",
-    impact: "13"
+    feasibility: "",
+    impact: ""
   });
 
   const [draftLoading, setDraftLoading] = useState(false);
@@ -94,8 +94,8 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
           entity: defaultEntity?.entity || "",
           component: defaultComponent,
           vulnerabilityId: defaultVulnerability?.id || "",
-          feasibility: "09",
-          impact: "13"
+          feasibility: "",
+          impact: ""
         });
 
         if (shouldAutoGenerate) {
@@ -347,7 +347,7 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
       ) : null}
 
       <section>
-        <h2>攻击入口候选（可多选）</h2>
+        <h2>攻击入口候选（可多选）<span className="llm-score-tag">LLM SCORE</span></h2>
         <div className="checkbox-list">
           {attackEntries.map((entry) => (
             <label key={entry} className="checkbox-item">
@@ -436,7 +436,7 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
                 可行性评分
                 <input
                   type="number"
-                  min="0"
+                  min="1"
                   max="99"
                   value={manualVulnerability.feasibility}
                   onChange={(e) =>
@@ -446,12 +446,13 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
                     })
                   }
                 />
+                <small className="score-hint">01-03物理 | 04-06本地 | 07-08近场 | 09-10远程</small>
               </label>
               <label>
                 影响评分
                 <input
                   type="number"
-                  min="0"
+                  min="1"
                   max="99"
                   value={manualVulnerability.impact}
                   onChange={(e) =>
@@ -461,6 +462,7 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
                     })
                   }
                 />
+                <small className="score-hint">01-04可忽略 | 05-09中等 | 10-14重大 | 15-18严重</small>
               </label>
             </div>
             {selectedVulnerability ? (
@@ -484,7 +486,7 @@ export default function PrologEditorPage({ mermaidText, sourceVersionId, autoGen
 
           <div className="vulnerability-panel">
             <div className="recommend-header">
-              <div className="panel-title">模型推荐</div>
+              <div className="panel-title">模型推荐 <span className="llm-score-tag">LLM SCORE</span></div>
               <button
                 type="button"
                 onClick={handleRecommendVulnerabilities}

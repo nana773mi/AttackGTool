@@ -1,0 +1,13 @@
+% source_version_id: 20260607_230546_5c3bd22a
+ecuOnBus(gtw, bdcan).
+ecuOnBus(gtw, infocan).
+ecuOnBus(bcm, bdcan).
+ecuOnBus(ivi, infocan).
+differentBus(bdcan, infocan).
+differentBus(infocan, bdcan).
+busTypeBroadcast(bdcan).
+busTypeBroadcast(infocan).
+attackerCanAccess(ivi, wifi, 'Fea08').
+attackGoal(attackerBroadcastOnBusFrom(gtw, bdcan)).
+vulExists(ivi, 'lackCheckOnApk', 'Fea08', 'Imp10').
+vulExists(ivi, 'privEscape', 'Fea07', 'Imp14').

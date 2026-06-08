@@ -115,6 +115,7 @@ export default function App() {
       });
       setPrologMermaidSnapshot(contentToSave);
       setPrologSourceVersionId(result.record.version_id || "");
+      setSavedPrologRecord(null);
       setShowSaveModal(true);
     } catch (e) {
       setStatus({ type: "error", message: `保存失败：${e.message}` });

@@ -13,6 +13,10 @@ from .llm_service import call_deepseek_text
 from .schemas import PrologFileRecord, TopologyEntityItem, VulnerabilityItem
 from .workspace_store import WorkspaceStore
 
+_SCORING_STANDARD: str | None = None
+_FEA_PATTERN = re.compile(r"^Fea\d{2}$")
+_IMP_PATTERN = re.compile(r"^Imp\d{2}$")
+
 EDGE_CONNECTORS = ["<-->", "-->", "<--", "---", "-.->", "==>", "~~~"]
 BUS_HINTS = ("can", "lin", "flexray", "bus", "eth", "ethernet", "most")
 BROADCAST_HINTS = ("can", "lin", "flexray", "bus")
@@ -325,6 +329,115 @@ def load_vulnerability_library(csv_path: Path) -> list[VulnerabilityItem]:
     return items
 
 
+def _load_scoring_standard() -> str:
+    global _SCORING_STANDARD
+    if _SCORING_STANDARD is not None:
+        return _SCORING_STANDARD
+    path = Path(__file__).resolve().parents[2] / "score_stand.txt"
+    if path.exists():
+        _SCORING_STANDARD = path.read_text(encoding="utf-8")
+    else:
+        _SCORING_STANDARD = ""
+    return _SCORING_STANDARD
+
+
+def _build_topology_scoring_context(mermaid: str) -> str:
+    topology = parse_mermaid_topology(mermaid)
+    atom_map = _build_atom_map(list(topology.node_labels.keys()))
+
+    bus_nodes = {
+        node_id for node_id, label in topology.node_labels.items() if _is_bus(node_id, label)
+    }
+
+    entities: list[dict] = []
+    for node_id, label in topology.node_labels.items():
+        entity_type = infer_component_type(node_id, label)
+        is_external = _is_external(node_id, label)
+        on_buses = []
+        for src, dst in topology.edges:
+            if src == node_id and dst in bus_nodes:
+                on_buses.append(atom_map[dst])
+            elif dst == node_id and src in bus_nodes:
+                on_buses.append(atom_map[src])
+        entities.append({
+            "atom": atom_map[node_id],
+            "label": label,
+            "type": entity_type,
+            "external_facing": is_external,
+            "on_buses": sorted(set(on_buses)),
+        })
+
+    channels: list[str] = []
+    for node_id, label in topology.node_labels.items():
+        if _is_channel(node_id, label):
+            channels.append(label)
+        elif _is_external(node_id, label) and not _is_bus(node_id, label):
+            channels.append(label)
+
+    gateway_atoms = [
+        atom_map[n] for n, lbl in topology.node_labels.items()
+        if _is_gateway(n, lbl)
+    ]
+
+    return json.dumps({
+        "entities": entities,
+        "detected_channels": sorted(set(channels)),
+        "gateway_atoms": gateway_atoms,
+        "bus_atoms": sorted(atom_map[b] for b in bus_nodes),
+    }, ensure_ascii=False)
+
+
+def _strip_feaimp_from_descriptions(library: list[dict]) -> list[dict]:
+    result: list[dict] = []
+    for item in library:
+        cleaned = dict(item)
+        desc = cleaned.get("description", "")
+        cleaned["description"] = re.sub(r"\s*#?\s*Fea\d{1,2}\s+Imp\d{1,2}", "", desc).strip()
+        result.append(cleaned)
+    return result
+
+
+def _validate_fea_imp_format(facts: list[str]) -> tuple[list[str], list[str]]:
+    valid: list[str] = []
+    warnings: list[str] = []
+    for fact in facts:
+        text = _canonical_fact(fact)
+        if text.startswith("vulExists(") and text.endswith(")"):
+            inner = text[len("vulExists("):-1]
+            parts = _split_top_level_args(inner)
+            if len(parts) >= 4:
+                fea = parts[2].strip().strip("'")
+                imp = parts[3].strip().strip("'")
+                if not _FEA_PATTERN.match(fea) or not _IMP_PATTERN.match(imp):
+                    warnings.append(f"vulExists Fea/Imp 格式非法，已跳过: {fact}")
+                    continue
+        elif text.startswith("attackerCanAccess(") and text.endswith(")"):
+            inner = text[len("attackerCanAccess("):-1]
+            parts = _split_top_level_args(inner)
+            if len(parts) >= 3:
+                fea = parts[2].strip().strip("'")
+                if not _FEA_PATTERN.match(fea):
+                    warnings.append(f"attackerCanAccess Fea 格式非法，已跳过: {fact}")
+                    continue
+        valid.append(fact)
+    return valid, warnings
+
+
+def _score_fallback_fea(channel: str) -> str:
+    ch = channel.lower()
+    if any(k in ch for k in ("physical", "obd")):
+        return "Fea02"
+    if any(k in ch for k in ("bluetooth", "ble")):
+        return "Fea06"
+    if any(k in ch for k in ("cellular", "lte", "5g", "4g")):
+        return "Fea07"
+    if any(k in ch for k in ("wifi",)):
+        return "Fea08"
+    if any(k in ch for k in ("cloud", "api", "internet")):
+        return "Fea09"
+    return "Fea05"
+
+
 def _sanitize_vulnerability_facts(items: list[str]) -> list[str]:
     facts: list[str] = []
     for item in items:
@@ -358,29 +471,41 @@ def infer_vulnerability_recommendations(
                 "description": item.description,
             }
         )
-    entity_payload = [
-        {
-            "entity": item.entity,
-            "label": item.label,
-            "component_guess": item.component_guess,
-        }
-        for item in entities
-    ]
+
+    scoring_standard = _load_scoring_standard()
+    topology_context = _build_topology_scoring_context(mermaid)
+    library_clean = _strip_feaimp_from_descriptions(compact_library)
 
     system_prompt = (
-        "You are a vehicle cyber-security analyst. "
-        "Return strict compact JSON only, no markdown."
+        "You are a vehicle cyber-security analyst specializing in ISO 21434 / SAE J3061 "
+        "threat analysis and risk assessment (TARA). "
+        "Return strict compact JSON only, no markdown.\n\n"
+        f"{scoring_standard}"
     )
+
     user_prompt = (
-        "Recommend likely vulnerability facts for attack-graph initialization.\n\n"
-        f"Topology entities JSON:\n{json.dumps(entity_payload, ensure_ascii=False)}\n\n"
-        f"Vulnerability library JSON:\n{json.dumps(compact_library, ensure_ascii=False)}\n\n"
+        "Assign Fea (feasibility) and Imp (impact) scores to vulnerability facts "
+        "for the given topology. Follow the scoring standard above.\n\n"
+        "Topology context (entity roles, connectivity, channels):\n"
+        f"{topology_context}\n\n"
+        "Candidate vulnerabilities (no pre-defined scores, evaluate from scratch):\n"
+        f"{json.dumps(library_clean, ensure_ascii=False)}\n\n"
+        "Scoring requirements:\n"
+        "1. Fea: use Attack Vector method (section 一.评分方法二) for the primary entity;\n"
+        "   refine with Attack Potential factors (elapsed time, expertise, knowledge, window, equipment)\n"
+        "2. Imp: evaluate all four dimensions (safety / financial / operational / privacy),\n"
+        "   take the HIGHEST dimension; safety is the primary dimension for vehicle systems\n"
+        "3. Different entities with the same vulnerability MAY get different scores:\n"
+        "   - IVI/T-Box (externally facing) -> higher Fea\n"
+        "   - deeply embedded ECU behind gateway -> lower Fea\n"
+        "   - Gateway/GTW cross-domain -> higher Imp\n"
+        "4. Use 'FeaNN' and 'ImpNN' format strictly (NN = two-digit integer 01-99)\n"
+        "5. Quote vulnerability name, Fea value, and Imp value with single quotes\n"
+        "6. Return at most 8 facts\n\n"
         "Return JSON object only:\n"
         "{\n"
-        '  "facts": ["vulExists(ivi, \'lackCheckOnApk\', \'Fea09\', \'Imp13\')"]\n'
-        "}\n"
-        "Rules: use only entity atoms from topology entities; use only vulnerability names from the library; "
-        "quote vulnerability, Fea, and Imp values; return at most 6 facts."
+        '  "facts": ["vulExists(ivi, \'lackCheckOnApk\', \'Fea08\', \'Imp10\')"]\n'
+        "}"
     )
 
     try:
@@ -388,11 +513,14 @@ def infer_vulnerability_recommendations(
             system_prompt,
             user_prompt,
             temperature=0.1,
-            timeout_seconds=60,
-            reasoning_effort="low",
+            timeout_seconds=120,
+            reasoning_effort="high",
         )
         parsed = _extract_json_object(raw)
-        facts = _sanitize_vulnerability_facts(parsed.get("facts", []))
+        raw_facts = parsed.get("facts", [])
+        facts, fmt_warnings = _validate_fea_imp_format(raw_facts)
+        facts = _sanitize_vulnerability_facts(facts)
+        warnings.extend(fmt_warnings)
         if not facts:
             warnings.append("LLM 未返回有效漏洞事实。")
     except Exception as exc:  # noqa: BLE001
@@ -449,7 +577,8 @@ def _fallback_attack_entries(mermaid: str) -> list[str]:
     entries: list[str] = []
     for ecu in preferred:
         channel = "wifi" if "ivi" in ecu else "cellular"
-        entries.append(f"attackerCanAccess({ecu}, {channel}, 'Fea09').")
+        fea = _score_fallback_fea(channel)
+        entries.append(f"attackerCanAccess({ecu}, {channel}, '{fea}').")
     return _unique_in_order(entries)
 
 
@@ -487,19 +616,35 @@ def infer_attack_candidates(mermaid: str) -> tuple[list[str], list[str], list[st
         }
     )
 
+    scoring_standard = _load_scoring_standard()
+    topology_context = _build_topology_scoring_context(mermaid)
+
     system_prompt = (
         "You are a vehicle cyber-security analyst. "
-        "Return strict JSON only, no markdown."
+        "Return strict JSON only, no markdown. "
+        "The third argument of attackerCanAccess MUST be a single-quoted string "
+        "in format 'FeaNN' where NN is two digits (e.g., 'Fea08'). "
+        "Do NOT use vulnerability IDs, CVE numbers, or channel names as the third argument."
     )
+
     user_prompt = (
-        "Given the Mermaid topology and known node atoms, infer likely attack entry points "
-        "and attack goals for attack-graph initialization.\n\n"
-        f"Mermaid:\n{mermaid}\n\n"
+        "Infer likely attack entry points and attack goals for attack-graph initialization.\n\n"
+        f"Mermaid topology:\n{mermaid}\n\n"
+        f"Topology context (entity roles, connectivity, channels):\n{topology_context}\n\n"
         f"Known ECU atoms: {ecu_candidates}\n"
         f"Known bus atoms: {bus_candidates}\n\n"
+        "For attack entries, assign Fea per the Attack Vector method from the standard below:\n"
+        "  Network(cloud/API/public-internet) -> 'Fea09'-'Fea10'\n"
+        "  Adjacent(WiFi/BT/near-field)       -> 'Fea07'-'Fea08'\n"
+        "  Local(OBD/CAN/internal-bus)        -> 'Fea04'-'Fea06'\n"
+        "  Physical(hardware/teardown)         -> 'Fea01'-'Fea03'\n"
+        "Identify the channel type used to access each ECU, then assign Fea accordingly.\n"
+        "The channel keyword must reflect the actual access method (wifi/cellular/bluetooth/physical/etc).\n\n"
+        "Scoring standard reference:\n"
+        f"{scoring_standard[:2000]}\n\n"
         "Return JSON object:\n"
         "{\n"
-        '  "attack_entries": ["attackerCanAccess(ivi, wifi, \'Fea09\')"],\n'
+        '  "attack_entries": ["attackerCanAccess(ivi, wifi, \'Fea08\')"],\n'
         '  "attack_goals": ["attackGoal(attackerBroadcastOnBusFrom(ivi, info_can))"]\n'
         "}\n"
         "Use lower-case atoms and existing nodes where possible."
@@ -509,6 +654,8 @@ def infer_attack_candidates(mermaid: str) -> tuple[list[str], list[str], list[st
         raw = call_deepseek_text(system_prompt, user_prompt, temperature=0.1)
         parsed = _extract_json_object(raw)
         entry_facts = _sanitize_entry_facts(parsed.get("attack_entries", []))
+        entry_facts, fmt_warnings = _validate_fea_imp_format(entry_facts)
+        warnings.extend(fmt_warnings)
         goal_facts = _sanitize_goal_facts(parsed.get("attack_goals", []))
         if not entry_facts:
             warnings.append("LLM 未返回有效攻击入口，已使用规则兜底。")

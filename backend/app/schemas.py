@@ -188,6 +188,8 @@ class AttackGraphReportRecord(BaseModel):
     report_risk_dot_file_name: str
     report_risk_dot_file_path: str
     report_risk_dot_url: str
+    shapley_results: dict = Field(default_factory=dict)
+    minimax_results: dict = Field(default_factory=dict)
 
 
 class HistoryResponse(BaseModel):

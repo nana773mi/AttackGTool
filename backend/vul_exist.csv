@@ -1,35 +1,35 @@
 序号,组件,漏洞,描述
-1,ECU,unsecureBootOrUpdate,Firmware Modification Fea03 Imp18
-2,ECU,privEscape,Priviledge Escape Fea05 Imp15
-3,ECU,lowPrivCodeExec,lowPriv code execution Fea06 Imp13
+1,ECU,unsecureBootOrUpdate,Firmware Modification  #Fea03 Imp18
+2,ECU,privEscape,Priviledge Escape  #Fea05 Imp15
+3,ECU,lowPrivCodeExec,lowPriv code execution  #Fea06 Imp13
 4,ECU,unsecureHardwareDesign,Physically extract firmware
 5,ECU,unsecureUpdateChannel,Extract firmware by update
 6,ECU,firmwareLackObfusOrEncry,Firmware reverse engineering
 7,ECU,poorAuthForUpdate,Install malicious firmware
-8,ECU,unsafeStoreKeys,Steal keys in ECU by execCode Fea06 Imp15
-9,Channel,unsafeTransmitKeys,Steal keys in ECU by unsafe channel Fea06 Imp15
-10,ECU,poorAuthForReplayControl,TCU replay control by poor auth design Fea06 Imp15
-11,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from Root Fea04 Imp15
-12,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from noRoot Fea04 Imp15
-13,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from Root Fea06 Imp15
-14,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from noRoot Fea04 Imp15
-15,ECU,unauthorizedBroadcast,Broadcast on Bus via direct access Fea04 Imp1
-16,ECU,badforwading,Broadcast to another Bus via message forwarding Fea04 Imp15
-17,Bus,lackMessageAuth,attack ECU by Broadcasting on Bus Fea09 Imp13
-18,GTW,badForwarding,broadcasting on BusA via bypassing GTW from BusB Fea07 Imp15
+8,ECU,unsafeStoreKeys,Steal keys in ECU by execCode  #Fea06 Imp15
+9,Channel,unsafeTransmitKeys,Steal keys in ECU by unsafe channel  #Fea06 Imp15
+10,ECU,poorAuthForReplayControl,TCU replay control by poor auth design  #Fea06 Imp15
+11,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from Root  #Fea04 Imp15
+12,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from noRoot  #Fea04 Imp15
+13,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from Root  #Fea06 Imp15
+14,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from noRoot  #Fea04 Imp15
+15,ECU,unauthorizedBroadcast,Broadcast on Bus via direct access  #Fea04 Imp1
+16,ECU,badforwading,Broadcast to another Bus via message forwarding  #Fea04 Imp15
+17,Bus,lackMessageAuth,attack ECU by Broadcasting on Bus  #Fea09 Imp13
+18,GTW,badForwarding,broadcasting on BusA via bypassing GTW from BusB  #Fea07 Imp15
 19,GTW,badForwarding,multi-hop cross-domain broadcasting
-20,ECU,lackMessageAuth,crossdomain to reach ECU Fea10 Imp15
-21,APP,lackProtectionOnAppCode,attacker reverse-engineer APP Fea10 Imp15
-22,APP,impropoerKeyStorage,attacker obtain sec Key APP Fea10 Imp15
-23,ECU,lowPrivCodeExec,Expand code execution Fea10 Imp15
-24,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from Root Fea06 Imp15
-25,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from noRoot Fea04 Imp15
-26,ECU,lackMessageAuth,attack ECU by Broadcasting on Bus Fea05 Imp13
-27,ECU,badForwarding,broacasting to gtw and compromise another bus Fea09 Imp13
-28,ECU,lackCheckOnApk,inject malware APK on ECU Fea09 Imp13
-29,ECU,privEscape,root ECU by Malware Fea09 Imp13
-30,ECU,vulControlSendingProcess,send control command to ECU Fea09 Imp13
-31,ECU,impropoerServerKeyStorage,get key from server Fea09 Imp13
-32,ECU,unsafeStoreKeys,Steal keys in ECU by access Fea06 Imp15
-33,ECU,serverShellExposed,get server shell Fea09 Imp13
-34,ECU,vulSendingControl,send command from Server to ECU Fea09 Imp13
+20,ECU,lackMessageAuth,crossdomain to reach ECU  #Fea10 Imp15
+21,APP,lackProtectionOnAppCode,attacker reverse-engineer APP  #Fea10 Imp15
+22,APP,impropoerKeyStorage,attacker obtain sec Key APP  #Fea10 Imp15
+23,ECU,lowPrivCodeExec,Expand code execution  #Fea10 Imp15
+24,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from Root  #Fea06 Imp15
+25,ECU,unauthorizedBroadcast,Broadcast on Bus via compromised ECU from noRoot  #Fea04 Imp15
+26,ECU,lackMessageAuth,attack ECU by Broadcasting on Bus  #Fea05 Imp13
+27,ECU,badForwarding,broacasting to gtw and compromise another bus  #Fea09 Imp13
+28,ECU,lackCheckOnApk,inject malware APK on ECU  #Fea09 Imp13
+29,ECU,privEscape,root ECU by Malware  #Fea09 Imp13
+30,ECU,vulControlSendingProcess,send control command to ECU  #Fea09 Imp13
+31,ECU,impropoerServerKeyStorage,get key from server  #Fea09 Imp13
+32,ECU,unsafeStoreKeys,Steal keys in ECU by access  #Fea06 Imp15
+33,ECU,serverShellExposed,get server shell  #Fea09 Imp13
+34,ECU,vulSendingControl,send command from Server to ECU  #Fea09 Imp13

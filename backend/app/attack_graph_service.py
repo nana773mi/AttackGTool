@@ -46,6 +46,11 @@ class AttackGraphService:
 
         shutil.copyfile(source_path, input_path)
 
+        # 清理旧的输出文件，防止 Docker 静默失败时使用残留文件
+        for old_path in (raw_dot_path, risk_dot_path, risk_png_path, risk_pdf_path):
+            if old_path.exists():
+                old_path.unlink()
+
         docker_log = self._run_command(
             [
                 "docker",

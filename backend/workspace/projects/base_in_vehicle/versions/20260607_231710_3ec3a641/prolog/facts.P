@@ -1,0 +1,13 @@
+% source_version_id: 20260607_231710_3ec3a641
+ecuOnBus(gtw, bdcan).
+ecuOnBus(gtw, infocan).
+ecuOnBus(bcm, bdcan).
+ecuOnBus(ivi, infocan).
+differentBus(bdcan, infocan).
+differentBus(infocan, bdcan).
+busTypeBroadcast(bdcan).
+busTypeBroadcast(infocan).
+attackerCanAccess(ivi, wifi, 'Fea08').
+attackGoal(attackerBroadcastOnBusFrom(ivi, infocan)).
+vulExists(ivi, 'lowPrivCodeExec', 'Fea08', 'Imp05').
+vulExists(ivi, 'unauthorizedBroadcast', 'Fea01', 'Imp01').

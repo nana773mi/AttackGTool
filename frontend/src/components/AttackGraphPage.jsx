@@ -23,6 +23,16 @@ export default function AttackGraphPage({ prologRecord, onBackToProlog, onBackTo
     return resolveApiFileUrl(record.report_url);
   }, [record]);
 
+  const shapleyRanking = useMemo(() => {
+    const results = record?.shapley_results;
+    if (!results || Object.keys(results).length === 0) return [];
+    return Object.entries(results).map(([label, value], index) => ({
+      rank: index + 1,
+      label,
+      value
+    }));
+  }, [record]);
+
   async function handleGenerateAttackGraph() {
     if (!prologRecord?.file_path) {
       setError("缺少 Prolog 文件路径，无法生成攻击图。");
@@ -108,7 +118,7 @@ export default function AttackGraphPage({ prologRecord, onBackToProlog, onBackTo
         <div className="attackgraph-toolbar">
           <div>
             <h2>攻击图可视化</h2>
-            <p>规则节点、条件节点、入口和目标节点使用不同颜色和形状区分。</p>
+            <p>漏洞节点按 Shapley 值从高到低在右侧排名</p>
           </div>
           {dotUrl ? (
             <a className="link-button" href={dotUrl} target="_blank" rel="noreferrer">
@@ -150,12 +160,28 @@ export default function AttackGraphPage({ prologRecord, onBackToProlog, onBackTo
         {reportError ? <div className="status error">{reportError}</div> : null}
 
         {imageUrl ? (
-          <div className="attackgraph-image-wrap">
-            <img className="attackgraph-image" src={imageUrl} alt="Attack graph" />
+          <div className="attackgraph-display-row">
+            <div className="attackgraph-image-wrap">
+              <img className="attackgraph-image" src={imageUrl} alt="Attack graph" />
+            </div>
+            {shapleyRanking.length > 0 ? (
+              <div className="shapley-panel">
+                <h3>漏洞节点危害排名 (Shapley)</h3>
+                <div className="shapley-list">
+                  {shapleyRanking.map((item) => (
+                    <div key={item.rank} className="shapley-row">
+                      <span className="shapley-rank">#{item.rank}</span>
+                      <span className="shapley-label" title={item.label}>{item.label}</span>
+                      <span className="shapley-value">{item.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         ) : !generating ? (
           <div className="empty-graph">
-            点击“生成攻击图”后，这里会显示生成的攻击图 PNG。
+            点击"生成攻击图"后，这里会显示生成的攻击图 PNG。
           </div>
         ) : null}
       </section>

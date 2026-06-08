@@ -1,0 +1,167 @@
+# AttackGTool Fea/Imp 评分标准
+# 基于 ISO/SAE 21434:2021 Road vehicles — Cybersecurity engineering
+#
+# 核心原则（15.8 Risk value determination）:
+#   risk = impact rating × attack feasibility rating
+#   风险值范围: 1（最小）至 5（最大）
+
+================================================================================
+一、Fea（可行性 / Attack Feasibility）评分标准
+    来源: ISO/SAE 21434 15.7 (Table 1) + Annex G
+================================================================================
+
+ISO 21434 定义四个等级，本系统映射为 Fea01-Fea10（/10 归一化 0.1-1.0）:
+
+  Fea 值       ISO 等级      描述
+  ------       --------      ----
+  Fea08-10     High          攻击路径实现难度低，利用现有工具和知识即可完成
+  Fea06-07     Medium        攻击路径需要中等努力，需一定的专业知识与工具
+  Fea04-05     Low           攻击路径实现难度高，需显著的专业能力和资源
+  Fea01-03     Very low      攻击路径实现难度极高，需顶尖专业团队和定制设备
+
+------------------------------------------------------------------------------
+评分方法一：攻击潜力法（Attack Potential，Annex G.2）
+  综合五个维度评分后映射:
+
+  维度                     等级评分（越低越利于攻击）
+  1.Elapsed time           ≤1天(0) / ≤1周(1) / ≤1月(4) / ≤6月(10) / >6月(19)
+  2.Specialist expertise   Layman(0) / Proficient(3) / Expert(8) / Multiple(11)
+  3.Knowledge of item      Public(0) / Restricted(3) / Confidential(7) / Strictly(11)
+  4.Window of opportunity  Unlimited(0) / Easy(1) / Moderate(4) / Difficult(10)
+  5.Equipment              Standard(0) / Specialized(4) / Bespoke(7) / Multiple(9)
+
+  总分映射（Table G.7）:
+    总分 0-9    → High      → Fea08-10
+    总分 10-13  → Medium    → Fea06-07
+    总分 14-19  → Low       → Fea04-05
+    总分 ≥20    → Very low  → Fea01-03
+
+------------------------------------------------------------------------------
+评分方法二：攻击向量法（Attack Vector，Annex E Table E.1）
+  Network (远程公网/云端)    → Fea09-10
+  Adjacent (近场/WiFi/蓝牙)  → Fea07-08
+  Local (本地/OBD/CAN总线)   → Fea04-06
+  Physical (物理拆卸/硬件)   → Fea01-03
+
+------------------------------------------------------------------------------
+评分方法三：CVSS 法（Annex G.3）
+  E = 8.22 × AttackVector × AttackComplexity × PrivilegesRequired × UserInteraction
+  将 E 映射到 High/Medium/Low/Very low 四档
+
+================================================================================
+二、Imp（影响 / Impact）评分标准
+    来源: ISO/SAE 21434 15.5 + Annex F
+================================================================================
+
+ISO 21434 定义四个影响维度，每维四个等级，映射为 Imp01-Imp18（/10 归一化 0.1-1.8）:
+
+  Imp 值       ISO 等级      描述
+  ------       --------      ----
+  Imp15-18     Severe        灾难性: 危及生命 / 灾难性财务损失 / 核心功能丧失
+  Imp10-14     Major         重大: 严重伤害(可存活) / 重大损失 / 重要功能丧失
+  Imp05-09     Moderate      中等: 轻中度伤害 / 有限资源可恢复 / 功能部分退化
+  Imp01-04     Negligible    可忽略: 无伤害 / 无实际影响 / 不可感知
+
+------------------------------------------------------------------------------
+维度一：安全影响（Safety，Table F.1）—— 核心维度
+  Severe(15-18):   S3 — 危及生命的伤害（致命），survival uncertain
+  Major(10-14):    S2 — 严重且危及生命的伤害，survival probable
+  Moderate(5-9):   S1 — 轻度和中度伤害
+  Negligible(1-4): S0 — 无伤害
+
+维度二：财务影响（Financial，Table F.2）
+  Severe(15-18):   灾难性损失，受影响方无法克服
+  Major(10-14):    重大损失，受影响方难以克服
+  Moderate(5-9):   中等损失，受影响方可用有限资源克服
+  Negligible(1-4): 无影响或无关紧要
+
+维度三：运行影响（Operational，Table F.3）
+  Severe(15-18):   核心车辆功能丧失或受损（如制动、转向）
+  Major(10-14):    重要车辆功能丧失或受损（如动力系统）
+  Moderate(5-9):   车辆功能部分退化（如辅助功能）
+  Negligible(1-4): 无损害或不可感知的损害
+
+维度四：隐私影响（Privacy，Table F.4）
+  Severe(15-18):   高度敏感PII泄露，严重影响道路使用者
+  Major(10-14):    敏感信息泄露，严重影响道路使用者
+  Moderate(5-9):   不便但不敏感，较难关联到个人
+  Negligible(1-4): 无影响
+
+------------------------------------------------------------------------------
+综合 Imp 取值规则（基于 ISO 21434 RQ-15-05, RQ-15-15, PM-15-07）:
+
+  对安全、财务、运行、隐私四个维度分别评级后，取最高维度作为综合 Imp:
+
+    任一维度为 Severe     → Imp 取 Severe 区间    (15-18)
+    最高维度为 Major      → Imp 取 Major 区间     (10-14)
+    最高维度为 Moderate   → Imp 取 Moderate 区间  (05-09)
+    全部为 Negligible     → Imp 取 Negligible 区间(01-04)
+
+  区间内的具体数值根据最严重维度的程度微调:
+    例如安全 Severe 但财务仅 Major → Imp 可取 15-16，而非 17-18
+
+  原则: 车规安全以最坏情况为底线。如安全维度为 Severe，
+        即使其他三维均为 Negligible，综合 Imp 仍取 Severe。
+
+================================================================================
+三、Risk 风险值计算
+    来源: ISO/SAE 21434 15.8
+================================================================================
+
+  Risk Value = Impact Rating × Attack Feasibility Rating
+
+  本系统中:
+    fea（归一化）= Fea数值 / 10        范围 0.1 ~ 1.0
+    imp（归一化）= Imp数值 / 10        范围 0.1 ~ 1.8
+    risk         = 0.001 + fea × imp  范围 0.002 ~ 1.801
+
+================================================================================
+四、车联网场景评分参考（应用规则）
+================================================================================
+
+实体角色 → Fea 参考:
+  T-Box / Telematics       远程蜂窝/云接口              Fea07-09
+  IVI / Head Unit          WiFi+蓝牙+APP多重接口        Fea07-09
+  Gateway / GTW            跨域转发节点(Imp偏重)         Fea04-06
+  OBD Port                 物理诊断接口                  Fea01-03
+  嵌入式ECU(无外部接口)      深层车内网络                 Fea03-05
+  RSU / Cloud              外部设施                      Fea09-10
+
+通道类型 → Fea 参考:
+  Physical / OBD           需物理接触                    Fea01-03
+  Bluetooth / BLE          短距离无线                    Fea05-07
+  Cellular / 4G / 5G       远程蜂窝                      Fea06-08
+  WiFi                     近场无线                      Fea07-09
+  Cloud API / Internet     完全远程                      Fea09-10
+
+漏洞语义 → Imp 参考:
+  unsecureBootOrUpdate         固件篡改持久化               Imp16-18
+  privEscape                   权限提升至Root               Imp14-16
+  serverShellExposed           远程服务器Shell沦陷          Imp16-18
+  unsafeStoreKeys              密钥/凭据泄露                Imp14-16
+  unauthorizedBroadcast        总线上未授权广播              Imp13-15
+  badForwarding (GTW)          网关跨域转发攻击              Imp14-16
+  badForwarding (ECU)          ECU级转发                    Imp08-10
+  lowPrivCodeExec              低权限代码执行               Imp12-15
+  lackMessageAuth              总线消息认证缺失             Imp10-14
+  lackCheckOnApk               APP恶意软件注入              Imp08-12
+  lackProtectionOnAppCode      APP逆向工程                  Imp06-10
+  firmwareLackObfusOrEncry     固件逆向                     Imp08-12
+  unsecureHardwareDesign       硬件设计缺陷                 Imp13-16
+  poorAuthForUpdate            更新认证缺失                 Imp14-17
+
+================================================================================
+五、评分示例
+================================================================================
+
+示例1: WiFi攻击IVI中的恶意APP注入
+  vulExists(ivi, 'lackCheckOnApk', 'Fea08', 'Imp10')
+  理由: IVI通过WiFi暴露(Fea08)，APP恶意软件影响中等到重大(Imp10)
+
+示例2: 物理OBD口攻击广播
+  vulExists(obd, 'unauthorizedBroadcast', 'Fea01', 'Imp15')
+  理由: OBD需物理接触(Fea01)，但一旦攻破可广播到总线上影响重大(Imp15)
+
+示例3: 网关跨域转发攻击
+  vulExists(gtw, 'badForwarding', 'Fea06', 'Imp15')
+  理由: 网关隔离内外域(Fea06)，但跨域转发可影响全车(Imp15/severe)

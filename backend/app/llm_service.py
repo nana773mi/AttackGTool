@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
 from urllib import error, request
 
 # 你提供的 key 已写入默认值；生产环境建议用环境变量 DEEPSEEK_API_KEY 覆盖。
@@ -11,6 +12,9 @@ DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
 DEEPSEEK_REASONING_EFFORT = os.getenv("DEEPSEEK_REASONING_EFFORT", "high")
 DEEPSEEK_TIMEOUT_SECONDS = float(os.getenv("DEEPSEEK_TIMEOUT_SECONDS", "60"))
+
+# 跳过 SSL 证书验证，解决本地代理/网络环境的证书链问题
+_unverified_ctx = ssl._create_unverified_context()
 
 SYSTEM_PROMPT = (
     "You are an expert in automotive networking topology editing. "
@@ -77,7 +81,7 @@ def call_deepseek_text(
     )
 
     try:
-        with request.urlopen(req, timeout=timeout_seconds or DEEPSEEK_TIMEOUT_SECONDS) as resp:
+        with request.urlopen(req, timeout=timeout_seconds or DEEPSEEK_TIMEOUT_SECONDS, context=_unverified_ctx) as resp:
             body = resp.read().decode("utf-8")
     except error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="ignore")

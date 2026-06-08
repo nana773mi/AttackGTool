@@ -1,3 +1,998 @@
 {
-  "records": []
+  "records": [
+    {
+      "version_id": "20260602_223101_cf1b79f3",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-02T22:31:01.936637+08:00",
+      "topology": {
+        "version_id": "20260602_223101_cf1b79f3",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/topology.mmd",
+        "created_at": "2026-06-02T22:31:01.936637+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-02T22:32:16.278518+08:00",
+      "prolog": {
+        "prolog_id": "20260602_223125_431ca63a",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/prolog/facts.P",
+        "created_at": "2026-06-02T22:31:25.986497+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260602_223101_cf1b79f3"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260602_223127_c6c87b99",
+        "prolog_id": "20260602_223125_431ca63a",
+        "raw_dot_file_name": "20260602_223127_c6c87b99_AttackGraph.dot",
+        "risk_dot_file_name": "20260602_223127_c6c87b99_risk_assess_output.dot",
+        "styled_dot_file_name": "20260602_223127_c6c87b99_styled_attack_graph.dot",
+        "png_file_name": "20260602_223127_c6c87b99_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/attackgraph/20260602_223127_c6c87b99/20260602_223127_c6c87b99_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/attackgraph/20260602_223127_c6c87b99/20260602_223127_c6c87b99_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/attackgraph/20260602_223127_c6c87b99/20260602_223127_c6c87b99_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/attackgraph/20260602_223127_c6c87b99/20260602_223127_c6c87b99_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260602_223127_c6c87b99_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260602_223127_c6c87b99_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-02T22:31:29.456429",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      },
+      "report": {
+        "attack_graph_id": "20260602_223127_c6c87b99",
+        "report_file_name": "20260602_223127_c6c87b99_TARA_Report.md",
+        "report_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/attackgraph/20260602_223127_c6c87b99/reports/20260602_223127_c6c87b99_TARA_Report.md",
+        "report_url": "/api/attackgraph/files/20260602_223127_c6c87b99_TARA_Report.md",
+        "report_created_at": "2026-06-02T22:32:16.277645+08:00",
+        "report_risk_dot_file_name": "20260602_223127_c6c87b99_AttackGraph_with_risk.dot",
+        "report_risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_223101_cf1b79f3/attackgraph/20260602_223127_c6c87b99/reports/20260602_223127_c6c87b99_AttackGraph_with_risk.dot",
+        "report_risk_dot_url": "/api/attackgraph/files/20260602_223127_c6c87b99_AttackGraph_with_risk.dot",
+        "shapley_results": {
+          "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.0133,
+          "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.0133
+        },
+        "minimax_results": {
+          "status": "success",
+          "game_value": 0.0,
+          "strategy": {
+            "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.143,
+            "7:differentBus(infoCAN,diagCAN):1": 0.143,
+            "11:ecuOnBus(obd,diagCAN):1": 0.143,
+            "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.143,
+            "5:ecuOnBus(gtw,diagCAN):1": 0.143,
+            "4:busTypeBroadcast(diagCAN):1": 0.143,
+            "6:ecuOnBus(gtw,infoCAN):1": 0.143
+          }
+        }
+      }
+    },
+    {
+      "version_id": "20260602_224049_aa553266",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-02T22:40:49.129410+08:00",
+      "topology": {
+        "version_id": "20260602_224049_aa553266",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224049_aa553266/topology.mmd",
+        "created_at": "2026-06-02T22:40:49.129410+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-02T22:41:30.547938+08:00",
+      "prolog": {
+        "prolog_id": "20260602_224130_1a0ce73f",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224049_aa553266/prolog/facts.P",
+        "created_at": "2026-06-02T22:41:30.545903+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260602_224049_aa553266"
+      }
+    },
+    {
+      "version_id": "20260602_224137_a0da8281",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-02T22:41:37.568740+08:00",
+      "topology": {
+        "version_id": "20260602_224137_a0da8281",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/topology.mmd",
+        "created_at": "2026-06-02T22:41:37.568740+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-02T22:45:21.194648+08:00",
+      "prolog": {
+        "prolog_id": "20260602_224216_f7990069",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/prolog/facts.P",
+        "created_at": "2026-06-02T22:42:16.386670+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260602_224137_a0da8281"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260602_224451_18be8c69",
+        "prolog_id": "20260602_224216_f7990069",
+        "raw_dot_file_name": "20260602_224451_18be8c69_AttackGraph.dot",
+        "risk_dot_file_name": "20260602_224451_18be8c69_risk_assess_output.dot",
+        "styled_dot_file_name": "20260602_224451_18be8c69_styled_attack_graph.dot",
+        "png_file_name": "20260602_224451_18be8c69_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/attackgraph/20260602_224451_18be8c69/20260602_224451_18be8c69_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/attackgraph/20260602_224451_18be8c69/20260602_224451_18be8c69_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/attackgraph/20260602_224451_18be8c69/20260602_224451_18be8c69_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/attackgraph/20260602_224451_18be8c69/20260602_224451_18be8c69_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260602_224451_18be8c69_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260602_224451_18be8c69_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-02T22:44:53.378603",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      },
+      "report": {
+        "attack_graph_id": "20260602_224451_18be8c69",
+        "report_file_name": "20260602_224451_18be8c69_TARA_Report.md",
+        "report_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/attackgraph/20260602_224451_18be8c69/reports/20260602_224451_18be8c69_TARA_Report.md",
+        "report_url": "/api/attackgraph/files/20260602_224451_18be8c69_TARA_Report.md",
+        "report_created_at": "2026-06-02T22:45:21.193592+08:00",
+        "report_risk_dot_file_name": "20260602_224451_18be8c69_AttackGraph_with_risk.dot",
+        "report_risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224137_a0da8281/attackgraph/20260602_224451_18be8c69/reports/20260602_224451_18be8c69_AttackGraph_with_risk.dot",
+        "report_risk_dot_url": "/api/attackgraph/files/20260602_224451_18be8c69_AttackGraph_with_risk.dot",
+        "shapley_results": {
+          "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.0134,
+          "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.0131
+        },
+        "minimax_results": {
+          "status": "success",
+          "game_value": 0.0,
+          "strategy": {
+            "11:ecuOnBus(obd,diagCAN):1": 0.143,
+            "5:ecuOnBus(gtw,diagCAN):1": 0.143,
+            "7:differentBus(infoCAN,diagCAN):1": 0.143,
+            "6:ecuOnBus(gtw,infoCAN):1": 0.143,
+            "4:busTypeBroadcast(diagCAN):1": 0.143,
+            "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.143,
+            "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.143
+          }
+        }
+      }
+    },
+    {
+      "version_id": "20260602_224650_c965523e",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-02T22:46:50.370742+08:00",
+      "topology": {
+        "version_id": "20260602_224650_c965523e",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/topology.mmd",
+        "created_at": "2026-06-02T22:46:50.370742+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-02T22:48:08.669503+08:00",
+      "prolog": {
+        "prolog_id": "20260602_224732_e23b319f",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/prolog/facts.P",
+        "created_at": "2026-06-02T22:47:32.558157+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260602_224650_c965523e"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260602_224734_b85eafe3",
+        "prolog_id": "20260602_224732_e23b319f",
+        "raw_dot_file_name": "20260602_224734_b85eafe3_AttackGraph.dot",
+        "risk_dot_file_name": "20260602_224734_b85eafe3_risk_assess_output.dot",
+        "styled_dot_file_name": "20260602_224734_b85eafe3_styled_attack_graph.dot",
+        "png_file_name": "20260602_224734_b85eafe3_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/attackgraph/20260602_224734_b85eafe3/20260602_224734_b85eafe3_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/attackgraph/20260602_224734_b85eafe3/20260602_224734_b85eafe3_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/attackgraph/20260602_224734_b85eafe3/20260602_224734_b85eafe3_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/attackgraph/20260602_224734_b85eafe3/20260602_224734_b85eafe3_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260602_224734_b85eafe3_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260602_224734_b85eafe3_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-02T22:47:36.707303",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      },
+      "report": {
+        "attack_graph_id": "20260602_224734_b85eafe3",
+        "report_file_name": "20260602_224734_b85eafe3_TARA_Report.md",
+        "report_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/attackgraph/20260602_224734_b85eafe3/reports/20260602_224734_b85eafe3_TARA_Report.md",
+        "report_url": "/api/attackgraph/files/20260602_224734_b85eafe3_TARA_Report.md",
+        "report_created_at": "2026-06-02T22:48:08.668304+08:00",
+        "report_risk_dot_file_name": "20260602_224734_b85eafe3_AttackGraph_with_risk.dot",
+        "report_risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260602_224650_c965523e/attackgraph/20260602_224734_b85eafe3/reports/20260602_224734_b85eafe3_AttackGraph_with_risk.dot",
+        "report_risk_dot_url": "/api/attackgraph/files/20260602_224734_b85eafe3_AttackGraph_with_risk.dot",
+        "shapley_results": {
+          "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.0137,
+          "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.0128
+        },
+        "minimax_results": {
+          "status": "success",
+          "game_value": 0.0,
+          "strategy": {
+            "11:ecuOnBus(obd,diagCAN):1": 0.143,
+            "5:ecuOnBus(gtw,diagCAN):1": 0.143,
+            "7:differentBus(infoCAN,diagCAN):1": 0.143,
+            "6:ecuOnBus(gtw,infoCAN):1": 0.143,
+            "4:busTypeBroadcast(diagCAN):1": 0.143,
+            "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.143,
+            "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.143
+          }
+        }
+      }
+    },
+    {
+      "version_id": "20260603_134247_88aa582b",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-03T13:42:47.253723+08:00",
+      "topology": {
+        "version_id": "20260603_134247_88aa582b",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134247_88aa582b/topology.mmd",
+        "created_at": "2026-06-03T13:42:47.253723+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-03T13:42:47.260475+08:00"
+    },
+    {
+      "version_id": "20260603_134259_4ab3c68e",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-03T13:42:59.141865+08:00",
+      "topology": {
+        "version_id": "20260603_134259_4ab3c68e",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134259_4ab3c68e/topology.mmd",
+        "created_at": "2026-06-03T13:42:59.141865+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-03T13:43:26.184074+08:00",
+      "prolog": {
+        "prolog_id": "20260603_134311_03c15300",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134259_4ab3c68e/prolog/facts.P",
+        "created_at": "2026-06-03T13:43:11.569790+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260603_134259_4ab3c68e"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260603_134323_b529695a",
+        "prolog_id": "20260603_134311_03c15300",
+        "raw_dot_file_name": "20260603_134323_b529695a_AttackGraph.dot",
+        "risk_dot_file_name": "20260603_134323_b529695a_risk_assess_output.dot",
+        "styled_dot_file_name": "20260603_134323_b529695a_styled_attack_graph.dot",
+        "png_file_name": "20260603_134323_b529695a_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134259_4ab3c68e/attackgraph/20260603_134323_b529695a/20260603_134323_b529695a_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134259_4ab3c68e/attackgraph/20260603_134323_b529695a/20260603_134323_b529695a_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134259_4ab3c68e/attackgraph/20260603_134323_b529695a/20260603_134323_b529695a_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134259_4ab3c68e/attackgraph/20260603_134323_b529695a/20260603_134323_b529695a_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260603_134323_b529695a_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260603_134323_b529695a_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-03T13:43:26.181930",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260603_134751_78423be3",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-03T13:47:51.955984+08:00",
+      "topology": {
+        "version_id": "20260603_134751_78423be3",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134751_78423be3/topology.mmd",
+        "created_at": "2026-06-03T13:47:51.955984+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-03T13:47:51.962324+08:00"
+    },
+    {
+      "version_id": "20260603_134833_ccf34347",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-03T13:48:33.300462+08:00",
+      "topology": {
+        "version_id": "20260603_134833_ccf34347",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134833_ccf34347/topology.mmd",
+        "created_at": "2026-06-03T13:48:33.300462+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-03T13:48:42.131783+08:00",
+      "prolog": {
+        "prolog_id": "20260603_134838_c78285bf",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134833_ccf34347/prolog/facts.P",
+        "created_at": "2026-06-03T13:48:38.439107+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260603_134833_ccf34347"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260603_134839_e783f193",
+        "prolog_id": "20260603_134838_c78285bf",
+        "raw_dot_file_name": "20260603_134839_e783f193_AttackGraph.dot",
+        "risk_dot_file_name": "20260603_134839_e783f193_risk_assess_output.dot",
+        "styled_dot_file_name": "20260603_134839_e783f193_styled_attack_graph.dot",
+        "png_file_name": "20260603_134839_e783f193_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134833_ccf34347/attackgraph/20260603_134839_e783f193/20260603_134839_e783f193_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134833_ccf34347/attackgraph/20260603_134839_e783f193/20260603_134839_e783f193_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134833_ccf34347/attackgraph/20260603_134839_e783f193/20260603_134839_e783f193_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_134833_ccf34347/attackgraph/20260603_134839_e783f193/20260603_134839_e783f193_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260603_134839_e783f193_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260603_134839_e783f193_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-03T13:48:42.129479",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260603_135038_0a8037f9",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-03T13:50:38.605635+08:00",
+      "topology": {
+        "version_id": "20260603_135038_0a8037f9",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/topology.mmd",
+        "created_at": "2026-06-03T13:50:38.605635+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-03T13:52:03.346428+08:00",
+      "prolog": {
+        "prolog_id": "20260603_135108_fe1a71d0",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/prolog/facts.P",
+        "created_at": "2026-06-03T13:51:08.158627+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260603_135038_0a8037f9"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260603_135109_5780af7a",
+        "prolog_id": "20260603_135108_fe1a71d0",
+        "raw_dot_file_name": "20260603_135109_5780af7a_AttackGraph.dot",
+        "risk_dot_file_name": "20260603_135109_5780af7a_risk_assess_output.dot",
+        "styled_dot_file_name": "20260603_135109_5780af7a_styled_attack_graph.dot",
+        "png_file_name": "20260603_135109_5780af7a_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/attackgraph/20260603_135109_5780af7a/20260603_135109_5780af7a_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/attackgraph/20260603_135109_5780af7a/20260603_135109_5780af7a_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/attackgraph/20260603_135109_5780af7a/20260603_135109_5780af7a_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/attackgraph/20260603_135109_5780af7a/20260603_135109_5780af7a_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260603_135109_5780af7a_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260603_135109_5780af7a_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-03T13:51:11.658651",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      },
+      "report": {
+        "attack_graph_id": "20260603_135109_5780af7a",
+        "report_file_name": "20260603_135109_5780af7a_TARA_Report.md",
+        "report_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/attackgraph/20260603_135109_5780af7a/reports/20260603_135109_5780af7a_TARA_Report.md",
+        "report_url": "/api/attackgraph/files/20260603_135109_5780af7a_TARA_Report.md",
+        "report_created_at": "2026-06-03T13:52:03.344383+08:00",
+        "report_risk_dot_file_name": "20260603_135109_5780af7a_AttackGraph_with_risk.dot",
+        "report_risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260603_135038_0a8037f9/attackgraph/20260603_135109_5780af7a/reports/20260603_135109_5780af7a_AttackGraph_with_risk.dot",
+        "report_risk_dot_url": "/api/attackgraph/files/20260603_135109_5780af7a_AttackGraph_with_risk.dot",
+        "shapley_results": {
+          "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.0134,
+          "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.0131
+        },
+        "minimax_results": {
+          "status": "success",
+          "game_value": 0.0,
+          "strategy": {
+            "5:ecuOnBus(gtw,diagCAN):1": 0.143,
+            "11:ecuOnBus(obd,diagCAN):1": 0.143,
+            "10:vulExists(obd,unauthorizedBroadcast,'Fea08','Imp15'):1": 0.143,
+            "3:vulExists(gtw,badforwading,'Fea08','Imp15'):1": 0.143,
+            "7:differentBus(infoCAN,diagCAN):1": 0.143,
+            "6:ecuOnBus(gtw,infoCAN):1": 0.143,
+            "4:busTypeBroadcast(diagCAN):1": 0.143
+          }
+        }
+      }
+    },
+    {
+      "version_id": "20260607_222623_1a71f8a6",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T22:26:23.540320+08:00",
+      "topology": {
+        "version_id": "20260607_222623_1a71f8a6",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222623_1a71f8a6/topology.mmd",
+        "created_at": "2026-06-07T22:26:23.540320+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T22:26:58.633860+08:00",
+      "prolog": {
+        "prolog_id": "20260607_222654_71f32305",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222623_1a71f8a6/prolog/facts.P",
+        "created_at": "2026-06-07T22:26:54.760017+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260607_222623_1a71f8a6"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_222656_ff227e6b",
+        "prolog_id": "20260607_222654_71f32305",
+        "raw_dot_file_name": "20260607_222656_ff227e6b_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_222656_ff227e6b_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_222656_ff227e6b_styled_attack_graph.dot",
+        "png_file_name": "20260607_222656_ff227e6b_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222623_1a71f8a6/attackgraph/20260607_222656_ff227e6b/20260607_222656_ff227e6b_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222623_1a71f8a6/attackgraph/20260607_222656_ff227e6b/20260607_222656_ff227e6b_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222623_1a71f8a6/attackgraph/20260607_222656_ff227e6b/20260607_222656_ff227e6b_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222623_1a71f8a6/attackgraph/20260607_222656_ff227e6b/20260607_222656_ff227e6b_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_222656_ff227e6b_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_222656_ff227e6b_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T22:26:58.631110",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_222745_435aa10e",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T22:27:45.489884+08:00",
+      "topology": {
+        "version_id": "20260607_222745_435aa10e",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222745_435aa10e/topology.mmd",
+        "created_at": "2026-06-07T22:27:45.489884+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T22:28:35.169012+08:00",
+      "prolog": {
+        "prolog_id": "20260607_222831_ed56870d",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222745_435aa10e/prolog/facts.P",
+        "created_at": "2026-06-07T22:28:31.430186+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260607_222745_435aa10e"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_222832_3703c859",
+        "prolog_id": "20260607_222831_ed56870d",
+        "raw_dot_file_name": "20260607_222832_3703c859_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_222832_3703c859_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_222832_3703c859_styled_attack_graph.dot",
+        "png_file_name": "20260607_222832_3703c859_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222745_435aa10e/attackgraph/20260607_222832_3703c859/20260607_222832_3703c859_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222745_435aa10e/attackgraph/20260607_222832_3703c859/20260607_222832_3703c859_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222745_435aa10e/attackgraph/20260607_222832_3703c859/20260607_222832_3703c859_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_222745_435aa10e/attackgraph/20260607_222832_3703c859/20260607_222832_3703c859_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_222832_3703c859_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_222832_3703c859_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T22:28:35.166077",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_223213_43248425",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T22:32:13.033551+08:00",
+      "topology": {
+        "version_id": "20260607_223213_43248425",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223213_43248425/topology.mmd",
+        "created_at": "2026-06-07T22:32:13.033551+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T22:32:13.040839+08:00"
+    },
+    {
+      "version_id": "20260607_223820_5e6cddfc",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T22:38:20.945796+08:00",
+      "topology": {
+        "version_id": "20260607_223820_5e6cddfc",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/topology.mmd",
+        "created_at": "2026-06-07T22:38:20.945796+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T22:40:24.597485+08:00",
+      "prolog": {
+        "prolog_id": "20260607_224020_4867c2b1",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/prolog/facts.P",
+        "created_at": "2026-06-07T22:40:20.573851+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260607_223820_5e6cddfc"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_224022_88cff4d6",
+        "prolog_id": "20260607_224020_4867c2b1",
+        "raw_dot_file_name": "20260607_224022_88cff4d6_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_224022_88cff4d6_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_224022_88cff4d6_styled_attack_graph.dot",
+        "png_file_name": "20260607_224022_88cff4d6_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_224022_88cff4d6_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_224022_88cff4d6_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T22:40:24.594461",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_224131_6ef22c7b",
+      "project_id": "adas_zonal",
+      "template_id": "adas_zonal",
+      "template_name": "ADAS + 分区架构",
+      "created_at": "2026-06-07T22:41:31.795211+08:00",
+      "topology": {
+        "version_id": "20260607_224131_6ef22c7b",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/topology.mmd",
+        "created_at": "2026-06-07T22:41:31.795211+08:00",
+        "template_id": "adas_zonal",
+        "template_name": "ADAS + 分区架构",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    CAM_F[Front Camera] --> ADAS_DC[ADAS Domain Controller]\n    RADAR_F[Front Radar] --> ADAS_DC\n    LIDAR[Lidar] --> ADAS_DC\n\n    ADAS_DC --> ETH[(Automotive Ethernet)]\n    IVI[IVI Head Unit] --> ETH\n    TBOX[T-Box] --> ETH\n\n    ETH --> ZONE_A[Zone Controller A]\n    ETH --> ZONE_B[Zone Controller B]\n\n    ZONE_A --> CAN_A[(CAN Bus A)]\n    ZONE_B --> CAN_B[(CAN Bus B)]\n\n    CAN_A --> ECU_A1[Chassis ECU]\n    CAN_A --> ECU_A2[Brake ECU]\n    CAN_B --> ECU_B1[Body ECU]\n    CAN_B --> ECU_B2[HVAC ECU]\n\n    TBOX --> CLOUD[(OEM Cloud)]",
+        "project_id": "adas_zonal"
+      },
+      "updated_at": "2026-06-07T22:45:21.122414+08:00",
+      "prolog": {
+        "prolog_id": "20260607_224515_5a8032c1",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/prolog/facts.P",
+        "created_at": "2026-06-07T22:45:15.814654+08:00",
+        "facts_count": 23,
+        "source_version_id": "20260607_224131_6ef22c7b"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_224518_b08df44d",
+        "prolog_id": "20260607_224515_5a8032c1",
+        "raw_dot_file_name": "20260607_224518_b08df44d_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_224518_b08df44d_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_224518_b08df44d_styled_attack_graph.dot",
+        "png_file_name": "20260607_224518_b08df44d_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/attackgraph/20260607_224518_b08df44d/20260607_224518_b08df44d_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/attackgraph/20260607_224518_b08df44d/20260607_224518_b08df44d_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/attackgraph/20260607_224518_b08df44d/20260607_224518_b08df44d_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/adas_zonal/versions/20260607_224131_6ef22c7b/attackgraph/20260607_224518_b08df44d/20260607_224518_b08df44d_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_224518_b08df44d_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_224518_b08df44d_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T22:45:21.118946",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_224837_4f2b2ab8",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T22:48:37.912612+08:00",
+      "topology": {
+        "version_id": "20260607_224837_4f2b2ab8",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224837_4f2b2ab8/topology.mmd",
+        "created_at": "2026-06-07T22:48:37.912612+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T22:49:13.122257+08:00",
+      "prolog": {
+        "prolog_id": "20260607_224909_f5e724b9",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224837_4f2b2ab8/prolog/facts.P",
+        "created_at": "2026-06-07T22:49:09.314476+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260607_224837_4f2b2ab8"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_224910_eb8e26ed",
+        "prolog_id": "20260607_224909_f5e724b9",
+        "raw_dot_file_name": "20260607_224910_eb8e26ed_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_224910_eb8e26ed_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_224910_eb8e26ed_styled_attack_graph.dot",
+        "png_file_name": "20260607_224910_eb8e26ed_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224837_4f2b2ab8/attackgraph/20260607_224910_eb8e26ed/20260607_224910_eb8e26ed_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224837_4f2b2ab8/attackgraph/20260607_224910_eb8e26ed/20260607_224910_eb8e26ed_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224837_4f2b2ab8/attackgraph/20260607_224910_eb8e26ed/20260607_224910_eb8e26ed_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224837_4f2b2ab8/attackgraph/20260607_224910_eb8e26ed/20260607_224910_eb8e26ed_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_224910_eb8e26ed_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_224910_eb8e26ed_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T22:49:13.118835",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_224934_40f9380d",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T22:49:34.783023+08:00",
+      "topology": {
+        "version_id": "20260607_224934_40f9380d",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224934_40f9380d/topology.mmd",
+        "created_at": "2026-06-07T22:49:34.783023+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T22:50:38.286025+08:00",
+      "prolog": {
+        "prolog_id": "20260607_225031_0116c4c0",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224934_40f9380d/prolog/facts.P",
+        "created_at": "2026-06-07T22:50:31.969828+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260607_224934_40f9380d"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_225036_88751514",
+        "prolog_id": "20260607_225031_0116c4c0",
+        "raw_dot_file_name": "20260607_225036_88751514_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_225036_88751514_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_225036_88751514_styled_attack_graph.dot",
+        "png_file_name": "20260607_225036_88751514_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224934_40f9380d/attackgraph/20260607_225036_88751514/20260607_225036_88751514_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224934_40f9380d/attackgraph/20260607_225036_88751514/20260607_225036_88751514_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224934_40f9380d/attackgraph/20260607_225036_88751514/20260607_225036_88751514_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_224934_40f9380d/attackgraph/20260607_225036_88751514/20260607_225036_88751514_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_225036_88751514_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_225036_88751514_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T22:50:38.282591",
+        "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_230332_cd98224e",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:03:32.964876+08:00",
+      "topology": {
+        "version_id": "20260607_230332_cd98224e",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_230332_cd98224e/topology.mmd",
+        "created_at": "2026-06-07T23:03:32.964876+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:04:25.171590+08:00",
+      "prolog": {
+        "prolog_id": "20260607_230425_7130e520",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_230332_cd98224e/prolog/facts.P",
+        "created_at": "2026-06-07T23:04:25.167015+08:00",
+        "facts_count": 10,
+        "source_version_id": "20260607_230332_cd98224e"
+      }
+    },
+    {
+      "version_id": "20260607_230546_5c3bd22a",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:05:46.335378+08:00",
+      "topology": {
+        "version_id": "20260607_230546_5c3bd22a",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_230546_5c3bd22a/topology.mmd",
+        "created_at": "2026-06-07T23:05:46.335378+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:08:35.368710+08:00",
+      "prolog": {
+        "prolog_id": "20260607_230835_40ea597c",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_230546_5c3bd22a/prolog/facts.P",
+        "created_at": "2026-06-07T23:08:35.364118+08:00",
+        "facts_count": 12,
+        "source_version_id": "20260607_230546_5c3bd22a"
+      }
+    },
+    {
+      "version_id": "20260607_231007_67f29c6b",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:10:07.386092+08:00",
+      "topology": {
+        "version_id": "20260607_231007_67f29c6b",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/topology.mmd",
+        "created_at": "2026-06-07T23:10:07.386092+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:14:05.176709+08:00",
+      "prolog": {
+        "prolog_id": "20260607_231256_51afc5b5",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/prolog/facts.P",
+        "created_at": "2026-06-07T23:12:56.456145+08:00",
+        "facts_count": 12,
+        "source_version_id": "20260607_231007_67f29c6b"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_231257_a67b0ed5",
+        "prolog_id": "20260607_231256_51afc5b5",
+        "raw_dot_file_name": "20260607_231257_a67b0ed5_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_231257_a67b0ed5_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_231257_a67b0ed5_styled_attack_graph.dot",
+        "png_file_name": "20260607_231257_a67b0ed5_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/attackgraph/20260607_231257_a67b0ed5/20260607_231257_a67b0ed5_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/attackgraph/20260607_231257_a67b0ed5/20260607_231257_a67b0ed5_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/attackgraph/20260607_231257_a67b0ed5/20260607_231257_a67b0ed5_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/attackgraph/20260607_231257_a67b0ed5/20260607_231257_a67b0ed5_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_231257_a67b0ed5_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_231257_a67b0ed5_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T23:13:00.285587",
+        "logs": "Producing attack graph through GraphViz\nIf successfully produced, the attack graph should be in AttackGraph.pdf\n\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\n./render.sh: 90: epstopdf: not found\n\n7\n{'label': '\"7:RULE 2 (lowPriv code execution Fea06 Imp13):0\"', 'shape': 'ellipse', 'fea': 0.6, 'imp': 1.3}\n**********\n2\n{'label': '\"2:RULE 14 (Broadcast on Bus via compromised ECU from noRoot Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBusFrom(ivi,infocan)-0\" fea-0.002 imp-0.02 risk-0.001\n6\n\"6-execCode(ivi,noRoot)-0\" fea-0.048 imp-0.13 risk-0.007\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9']\n***************"
+      },
+      "report": {
+        "attack_graph_id": "20260607_231257_a67b0ed5",
+        "report_file_name": "20260607_231257_a67b0ed5_TARA_Report.md",
+        "report_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/attackgraph/20260607_231257_a67b0ed5/reports/20260607_231257_a67b0ed5_TARA_Report.md",
+        "report_url": "/api/attackgraph/files/20260607_231257_a67b0ed5_TARA_Report.md",
+        "report_created_at": "2026-06-07T23:14:05.172598+08:00",
+        "report_risk_dot_file_name": "20260607_231257_a67b0ed5_AttackGraph_with_risk.dot",
+        "report_risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231007_67f29c6b/attackgraph/20260607_231257_a67b0ed5/reports/20260607_231257_a67b0ed5_AttackGraph_with_risk.dot",
+        "report_risk_dot_url": "/api/attackgraph/files/20260607_231257_a67b0ed5_AttackGraph_with_risk.dot",
+        "shapley_results": {
+          "8:vulExists(ivi,lowPrivCodeExec,'Fea01','Imp01'):1": 0.0003,
+          "3:vulExists(ivi,unauthorizedBroadcast,'Fea01','Imp01'):1": 0.0002
+        },
+        "minimax_results": {
+          "status": "success",
+          "game_value": 0.0,
+          "strategy": {
+            "5:ecuOnBus(ivi,infocan):1": 0.25,
+            "8:vulExists(ivi,lowPrivCodeExec,'Fea01','Imp01'):1": 0.25,
+            "4:busTypeBroadcast(infocan):1": 0.25,
+            "3:vulExists(ivi,unauthorizedBroadcast,'Fea01','Imp01'):1": 0.25
+          }
+        }
+      }
+    },
+    {
+      "version_id": "20260607_231450_dab5e939",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:14:50.460775+08:00",
+      "topology": {
+        "version_id": "20260607_231450_dab5e939",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231450_dab5e939/topology.mmd",
+        "created_at": "2026-06-07T23:14:50.460775+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:14:50.468636+08:00"
+    },
+    {
+      "version_id": "20260607_231710_3ec3a641",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:17:10.538588+08:00",
+      "topology": {
+        "version_id": "20260607_231710_3ec3a641",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231710_3ec3a641/topology.mmd",
+        "created_at": "2026-06-07T23:17:10.538588+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:24:25.761763+08:00",
+      "prolog": {
+        "prolog_id": "20260607_232422_07f20ac8",
+        "file_name": "facts.P",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231710_3ec3a641/prolog/facts.P",
+        "created_at": "2026-06-07T23:24:22.328267+08:00",
+        "facts_count": 12,
+        "source_version_id": "20260607_231710_3ec3a641"
+      },
+      "attack_graph": {
+        "attack_graph_id": "20260607_232423_8c80f1f1",
+        "prolog_id": "20260607_232422_07f20ac8",
+        "raw_dot_file_name": "20260607_232423_8c80f1f1_AttackGraph.dot",
+        "risk_dot_file_name": "20260607_232423_8c80f1f1_risk_assess_output.dot",
+        "styled_dot_file_name": "20260607_232423_8c80f1f1_styled_attack_graph.dot",
+        "png_file_name": "20260607_232423_8c80f1f1_styled_attack_graph.png",
+        "report_file_name": "",
+        "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231710_3ec3a641/attackgraph/20260607_232423_8c80f1f1/20260607_232423_8c80f1f1_AttackGraph.dot",
+        "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231710_3ec3a641/attackgraph/20260607_232423_8c80f1f1/20260607_232423_8c80f1f1_risk_assess_output.dot",
+        "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231710_3ec3a641/attackgraph/20260607_232423_8c80f1f1/20260607_232423_8c80f1f1_styled_attack_graph.dot",
+        "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_231710_3ec3a641/attackgraph/20260607_232423_8c80f1f1/20260607_232423_8c80f1f1_styled_attack_graph.png",
+        "report_file_path": "",
+        "png_url": "/api/attackgraph/files/20260607_232423_8c80f1f1_styled_attack_graph.png",
+        "dot_url": "/api/attackgraph/files/20260607_232423_8c80f1f1_styled_attack_graph.dot",
+        "report_url": "",
+        "created_at": "2026-06-07T23:24:25.757512",
+        "logs": "Producing attack graph through GraphViz\nIf successfully produced, the attack graph should be in AttackGraph.pdf\n\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\n./render.sh: 90: epstopdf: not found\n\n7\n{'label': '\"7:RULE 2 (lowPriv code execution Fea06 Imp13):0\"', 'shape': 'ellipse', 'fea': 0.6, 'imp': 1.3}\n**********\n2\n{'label': '\"2:RULE 14 (Broadcast on Bus via compromised ECU from noRoot Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBusFrom(ivi,infocan)-0\" fea-0.015 imp-0.098 risk-0.002\n6\n\"6-execCode(ivi,noRoot)-0\" fea-0.384 imp-0.65 risk-0.251\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9']\n***************"
+      }
+    },
+    {
+      "version_id": "20260607_233147_209aed4d",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:31:47.077143+08:00",
+      "topology": {
+        "version_id": "20260607_233147_209aed4d",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_233147_209aed4d/topology.mmd",
+        "created_at": "2026-06-07T23:31:47.077143+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:31:47.085944+08:00"
+    },
+    {
+      "version_id": "20260607_233212_ba00c3f3",
+      "project_id": "base_in_vehicle",
+      "template_id": "base_in_vehicle",
+      "template_name": "基础车内网络",
+      "created_at": "2026-06-07T23:32:12.185820+08:00",
+      "topology": {
+        "version_id": "20260607_233212_ba00c3f3",
+        "file_name": "topology.mmd",
+        "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_233212_ba00c3f3/topology.mmd",
+        "created_at": "2026-06-07T23:32:12.185820+08:00",
+        "template_id": "base_in_vehicle",
+        "template_name": "基础车内网络",
+        "mode": "direct",
+        "prompt": "",
+        "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+        "project_id": "base_in_vehicle"
+      },
+      "updated_at": "2026-06-07T23:32:12.194037+08:00"
+    }
+  ]
 }

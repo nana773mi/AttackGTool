@@ -1,0 +1,24 @@
+% source_version_id: 20260607_224131_6ef22c7b
+ecuOnBus(adas_dc, eth).
+ecuOnBus(box, eth).
+ecuOnBus(ecu_a1, can_a).
+ecuOnBus(ecu_a2, can_a).
+ecuOnBus(ecu_b1, can_b).
+ecuOnBus(ecu_b2, can_b).
+ecuOnBus(unit, eth).
+ecuOnBus(zone_a, can_a).
+ecuOnBus(zone_a, eth).
+ecuOnBus(zone_b, can_b).
+ecuOnBus(zone_b, eth).
+differentBus(can_a, can_b).
+differentBus(can_a, eth).
+differentBus(can_b, can_a).
+differentBus(can_b, eth).
+differentBus(eth, can_a).
+differentBus(eth, can_b).
+differentGTW(zone_a, zone_b).
+differentGTW(zone_b, zone_a).
+busTypeBroadcast(can_a).
+busTypeBroadcast(can_b).
+attackerCanAccess(tbox, cellular, 'Fea09').
+attackGoal(attackerBroadcastOnBusFrom(ecu_a2, can_a)).

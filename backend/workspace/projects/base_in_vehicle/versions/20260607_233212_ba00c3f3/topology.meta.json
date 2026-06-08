@@ -1,0 +1,12 @@
+{
+  "version_id": "20260607_233212_ba00c3f3",
+  "file_name": "topology.mmd",
+  "file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_233212_ba00c3f3/topology.mmd",
+  "created_at": "2026-06-07T23:32:12.185820+08:00",
+  "template_id": "base_in_vehicle",
+  "template_name": "基础车内网络",
+  "mode": "direct",
+  "prompt": "",
+  "mermaid": "graph LR\n    wifi[WiFi Channel]\n    ivi[IVI ECU]\n    infoCAN[(Info CAN Bus)]\n    GTW[Gateway ECU]\n    bdCAN[(Body CAN Bus)]\n    bcm[BCM ECU]\n\n    wifi --- ivi\n    ivi --- infoCAN\n    infoCAN --- GTW\n    GTW --- bdCAN\n    bdCAN --- bcm",
+  "project_id": "base_in_vehicle"
+}

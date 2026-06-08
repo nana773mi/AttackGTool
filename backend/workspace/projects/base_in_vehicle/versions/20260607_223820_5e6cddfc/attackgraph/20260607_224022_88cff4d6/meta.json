@@ -1,0 +1,19 @@
+{
+  "attack_graph_id": "20260607_224022_88cff4d6",
+  "prolog_id": "20260607_224020_4867c2b1",
+  "raw_dot_file_name": "20260607_224022_88cff4d6_AttackGraph.dot",
+  "risk_dot_file_name": "20260607_224022_88cff4d6_risk_assess_output.dot",
+  "styled_dot_file_name": "20260607_224022_88cff4d6_styled_attack_graph.dot",
+  "png_file_name": "20260607_224022_88cff4d6_styled_attack_graph.png",
+  "report_file_name": "",
+  "raw_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_AttackGraph.dot",
+  "risk_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_risk_assess_output.dot",
+  "styled_dot_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_styled_attack_graph.dot",
+  "png_file_path": "/home/bigdata/hzh/test/carvalsys/AttackGTool/backend/workspace/projects/base_in_vehicle/versions/20260607_223820_5e6cddfc/attackgraph/20260607_224022_88cff4d6/20260607_224022_88cff4d6_styled_attack_graph.png",
+  "report_file_path": "",
+  "png_url": "/api/attackgraph/files/20260607_224022_88cff4d6_styled_attack_graph.png",
+  "dot_url": "/api/attackgraph/files/20260607_224022_88cff4d6_styled_attack_graph.dot",
+  "report_url": "",
+  "created_at": "2026-06-07T22:40:24.594461",
+  "logs": "Docker attack graph inference exited with code 1, but AttackGraph.dot was generated and the pipeline continued.\ncat: goals.txt: No such file or directory\nrm: cannot remove 'goals.txt': No such file or directory\nNo attack paths found.\n\n9\n{'label': '\"9:RULE 17 (Broadcast on Bus via direct access Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n2\n{'label': '\"2:RULE 18 (Broadcast to another Bus via message forwarding Fea04 Imp15):0\"', 'shape': 'ellipse', 'fea': 0.4, 'imp': 1.5}\n**********\n1\n\"1-attackerBroadcastOnBus(infoCAN)-0\" fea-0.01 imp-5.062 risk-0.053\n8\n\"8-attackerBroadcastOnBus(diagCAN)-0\" fea-0.032 imp-2.25 risk-0.073\n***************\n['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']\n***************"
+}

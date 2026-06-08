@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import random
 import re
+import ssl
 from datetime import datetime
 from pathlib import Path
 from urllib import error, request
@@ -11,6 +12,7 @@ import networkx as nx
 import numpy as np
 
 from . import llm_service
+from .llm_service import _unverified_ctx
 from .workspace_store import WorkspaceStore
 
 
@@ -305,7 +307,7 @@ def generate_tara_report_with_deepseek(dot_content: str, shapley_data: dict, min
     )
 
     try:
-        with request.urlopen(req, timeout=llm_service.DEEPSEEK_TIMEOUT_SECONDS) as resp:
+        with request.urlopen(req, timeout=llm_service.DEEPSEEK_TIMEOUT_SECONDS, context=_unverified_ctx) as resp:
             body = resp.read().decode("utf-8")
     except error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="ignore")
@@ -371,7 +373,7 @@ class TaraReportService:
             "report_file_name": report_target.name,
             "report_file_path": str(report_target),
             "report_url": f"/api/attackgraph/files/{report_target.name}",
-            "report_created_at": datetime.now(),
+            "report_created_at": datetime.now().astimezone().isoformat(),
             "report_risk_dot_file_name": risk_dot_target.name,
             "report_risk_dot_file_path": str(risk_dot_target),
             "report_risk_dot_url": f"/api/attackgraph/files/{risk_dot_target.name}",
